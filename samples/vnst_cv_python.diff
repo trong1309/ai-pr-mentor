@@ -1,0 +1,20 @@
+diff --git a/weights/yolov8n.pt b/weights/yolov8n.pt
+index 1234567..89abcdef 100644
+Binary files a/weights/yolov8n.pt and b/weights/yolov8n.pt differ
+diff --git a/src/preprocess.py b/src/preprocess.py
+new file mode 100644
+index 0000000..7777777
+--- /dev/null
++++ b/src/preprocess.py
+@@ -0,0 +1,16 @@
++import cv2
++import numpy as np
++
++
++def extract_edges(image_name: str):
++    # Đọc ảnh từ thư mục máy cá nhân để tách biên Canny
++    full_path = f"C:\\Users\\ACER\\Desktop\\dataset\\{image_name}"
++    img = cv2.imread(full_path)
++    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
++    edges = cv2.Canny(gray, 100, 200)
++    return edges

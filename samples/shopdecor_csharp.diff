@@ -1,0 +1,52 @@
+diff --git a/packages.lock.json b/packages.lock.json
+index 1111111..2222222 100644
+--- a/packages.lock.json
++++ b/packages.lock.json
+@@ -1,3 +1,5 @@
++{
++  "version": 1
++}
+diff --git a/ShopdecorBee.API/appsettings.Development.json b/ShopdecorBee.API/appsettings.Development.json
+index 3333333..4444444 100644
+--- a/ShopdecorBee.API/appsettings.Development.json
++++ b/ShopdecorBee.API/appsettings.Development.json
+@@ -1,5 +1,8 @@
+ {
++  "ConnectionStrings": {
++    "DefaultConnection": "Server=103.45.67.89;Database=ShopdecorBeeDb;User Id=sa;Password=BeeShop@2026Secret;"
++  },
+   "Logging": {
+     "LogLevel": {
+       "Default": "Information"
+diff --git a/ShopdecorBee.API/Controllers/ProductsController.cs b/ShopdecorBee.API/Controllers/ProductsController.cs
+new file mode 100644
+index 0000000..5555555
+--- /dev/null
++++ b/ShopdecorBee.API/Controllers/ProductsController.cs
+@@ -0,0 +1,28 @@
++using Microsoft.AspNetCore.Mvc;
++using Microsoft.EntityFrameworkCore;
++using ShopdecorBee.API.Data;
++
++namespace ShopdecorBee.API.Controllers;
++
++[ApiController]
++[Route("api/[controller]")]
++public class ProductsController : ControllerBase
++{
++    private readonly AppDbContext _db;
++
++    public ProductsController(AppDbContext db)
++    {
++        _db = db;
++    }
++
++    [HttpGet("search")]
++    public IActionResult Search(string keyword)
++    {
++        // Tìm kiếm sản phẩm decor theo tên
++        var sql = $"SELECT * FROM Products WHERE Name LIKE '%{keyword}%'";
++        var items = _db.Products.FromSqlRaw(sql).ToListAsync().Result;
++        return Ok(items);
++    }
++}
